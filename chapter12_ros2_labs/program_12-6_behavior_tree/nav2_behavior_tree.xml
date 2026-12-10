@@ -1,0 +1,17 @@
+<!-- Intelligent Robotics: From Fundamentals to AI Applications | Program (12-6) -->
+<root main_tree_to_execute="MainTree">
+  <BehaviorTree ID="MainTree">
+    <RecoveryNode number_of_retries="3" name="NavigateWithRecovery">
+      <PipelineSequence name="NavigateSequence">
+        <RateController hz="1.0">
+          <ComputePathToPose goal="{goal}" path="{path}" planner_id="GridBased"/>
+        </RateController>
+        <FollowPath path="{path}" controller_id="FollowPath"/>
+      </PipelineSequence>
+      <ReactiveFallback name="RecoveryActions">
+        <ClearEntireCostmap name="ClearCostmap-Context"/>
+        <Spin spin_dist="1.57" name="SpinRecovery"/>
+      </ReactiveFallback>
+    </RecoveryNode>
+  </BehaviorTree>
+</root>
